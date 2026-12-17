@@ -1,7 +1,8 @@
 // Cache Storage is shared by every GitHub Pages project on this origin.
 const scope = self.registration.scope
 const prefix = 'updraft:' + scope + ':'
-const version = prefix + 'ac5f9e8f6b641d4fd8ec97e7cb9a6bd16a86164c748fe488e476a0c320fb928d'
+const version = prefix + 'e64f8454e443e67d5a7324482f573b17579be3b81fd1cbc6e251b45f068ce5de'
+const tiles = new Set(["world/london/14/8186/5447.pbf","world/london/14/8186/5448.pbf","world/london/14/8187/5447.pbf","world/london/14/8187/5448.pbf","world/hong-kong/14/13387/7150.pbf","world/hong-kong/14/13387/7151.pbf","world/hong-kong/14/13388/7150.pbf","world/hong-kong/14/13388/7151.pbf","world/shanghai/14/13720/6693.pbf","world/shanghai/14/13720/6694.pbf","world/shanghai/14/13721/6693.pbf","world/shanghai/14/13721/6694.pbf","world/beijing/14/13488/6207.pbf","world/beijing/14/13488/6208.pbf","world/beijing/14/13489/6207.pbf","world/beijing/14/13489/6208.pbf","world/sydney/14/15073/9831.pbf","world/sydney/14/15073/9832.pbf","world/sydney/14/15074/9831.pbf","world/sydney/14/15074/9832.pbf","world/fuzhou/14/13621/6962.pbf","world/fuzhou/14/13621/6963.pbf","world/fuzhou/14/13622/6962.pbf","world/fuzhou/14/13622/6963.pbf"].map((tile) => new URL(tile, scope).href))
 const assets = ['./', 'updraft.webmanifest', 'icon-192.png', 'icon-512.png']
 
 self.addEventListener('install', (event) => {
@@ -15,6 +16,7 @@ self.addEventListener('install', (event) => {
 })
 
 self.addEventListener('activate', (event) => {
+  event.waitUntil(self.clients.claim())
   event.waitUntil(
     caches
       .keys()
@@ -35,11 +37,39 @@ self.addEventListener('fetch', (event) => {
   const path = ['index.html', 'CityStudies.html'].some((alias) => url.href === scope + alias)
     ? scope
     : url.href
+  // Cache only requested starter tiles included in this release. Private
+  // packs and on-demand third-party tiles never enter the release cache.
+  if (tiles.has(path)) {
+    const save = fetch(event.request).then(async (response) => {
+      if (response.ok && response.status === 200) {
+        const copy = response.clone()
+        await caches
+          .open(version)
+          .then((cache) => cache.put(path, copy))
+          .catch(() => {})
+      }
+      return response
+    })
+    event.respondWith(
+      save.catch(async (error) => {
+        const cached = await caches.match(path, { cacheName: version })
+        if (cached) return cached
+        throw error
+      }),
+    )
+    return
+  }
   if (!assets.some((asset) => new URL(asset, scope).href === path)) return
   // Online navigations can pick up a release without interrupting a running game.
   event.respondWith(
     fetch(event.request).catch(async (error) => {
       const saved = await caches.match(path, { cacheName: version })
+      if (saved && path === scope) {
+        // Offline launch can precede the browser's online status settling.
+        const headers = new Headers(saved.headers)
+        headers.append('Server-Timing', 'updraftOffline')
+        return new Response(saved.body, { headers })
+      }
       if (saved) return saved
       throw error
     }),

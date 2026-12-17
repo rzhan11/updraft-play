@@ -4313,8 +4313,15 @@ footer #releaseLabel {position:static;transform:none;background:none;color:#2948
   try {
     dismissed = Number(localStorage.getItem(key)) || 0
   } catch {}
+  // A cached launch can report navigator.onLine while its network is down.
+  const navigation = performance.getEntriesByType('navigation')[0]
+  let offlineLaunch = navigation?.serverTiming?.some((t) => t.name === 'updraftOffline')
+  window.addEventListener('online', () => {
+    offlineLaunch = false
+    check()
+  })
   async function check() {
-    if (checking || document.hidden || !navigator.onLine) return
+    if (checking || offlineLaunch || document.hidden || !navigator.onLine) return
     checking = true
     try {
       const url = new URL('version.json', location.href)
@@ -4357,9 +4364,12 @@ footer #releaseLabel {position:static;transform:none;background:none;color:#2948
   }
   window.addEventListener('focus', check)
   document.addEventListener('visibilitychange', check)
-  setInterval(check, 90000)
+  setInterval(() => {
+    offlineLaunch = false
+    check()
+  }, 90000)
   check()
-})({"revision":"0decac194c39d3e09b8140fd0de25c2299364107","build":55,"updated":"2026-12-17T23:15:40.000Z","version":"0.1.55"})
+})({"revision":"2b151f05c3fcf8c1ea595f4e446972988fa5bb94","build":71,"updated":"2026-12-17T23:25:17.000Z","version":"0.1.71"})
 </script></body>
 </html>
 
