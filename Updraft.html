@@ -4276,7 +4276,91 @@ void main() {
    gl_FragColor=vec4(c,1.);
    #include <colorspace_fragment>
   }`}));e.add(f);let p=new _u(new cf(1.35),new au({color:`#ffeb70`}));return e.add(p),(e,t,n)=>{f.position.copy(e.position);let r=l6[t];p.position.set(r.x*.89,r.y,-r.d),p.rotation.y=n*2}}(_6),ab=function(){let e=new so,t=`#ff4923`,n=`#13203a`,r=`#fff6dc`,i=`#ffb72d`;function a(e,t,n,r,i,a,o,s,c=.09){let l=new _u(new h6(i,a,o,1,c),new ip({color:s,flatShading:!0}));return l.position.set(t,n,r),e.add(l),l}a(e,0,0,0,.79,1,.52,t,.17),a(e,0,.83,-.1,.81,.8,.81,r,.29),a(e,0,.88,-.1,.15,.811,.822,t),a(e,0,.77,-.2,.85,.34,.7,n),a(e,0,.33,0,.88,.23,.62,i),a(e,0,-.43,0,.76,.21,.55,n),a(e,0,.01,.31,.59,.77,.32,n),a(e,0,.01,.49,.4,.49,.06,`#516174`),a(e,0,.05,.53,.27,.1,.04,i);let o=[],s=[],c=[];for(let l of[-1,1]){let u=new so,d=new so;u.position.set(l*.48,.2,0),d.position.set(l*.21,-.48,0),e.add(u,d),o.push(u),s.push(d),a(u,0,-.27,0,.33,.75,.4,t),a(u,0,-.54,0,.35,.12,.42,r),a(u,0,-.81,0,.32,.41,.37,n),a(d,0,-.38,0,.36,.87,.4,n),a(d,0,-.84,.17,.34,.36,.72,`#233350`).rotation.x=.5,a(d,0,-1.01,.48,.41,.55,.35,r),a(d,0,-1.01,.68,.41,.56,.11,n),c.push(a(e,l*.18,.29,1,.15,.042,1.6+l*.28,i))}return{rig:e,gripPoint(e,t){return o[+(e>0)].localToWorld(t.set(0,-.88,0))},animate(t,n,r,i){e.rotation.set(-.43+i*.014,0,-r*.021);for(let e=0;e<2;e++){let r=e*2-1;o[e].rotation.z=r*(r===n?2.65:1.11+.19*Math.sin(t*3+e)),o[e].rotation.x=r===n?-.72:.25,s[e].rotation.x=-.25+r*.35+.18*Math.sin(4*t+e),s[e].rotation.z=r*.24,c[e].rotation.set(.23+.15*Math.sin(8*t+e),r*.16+.15*Math.cos(6*t),0)}}}}();_6.add(ab.rig);var ob=new _u(new of(.055,.055,1,6),new au({color:`#142e46`}));_6.add(ob);var sb=c6.map(([e,t,n])=>{let r=new so,i=(e,t,n)=>{let i=new _u(new df(e,t,5,20),new au({color:n}));r.add(i)};i(7.5,.55,`#ed681f`),i(7.48,.52,`#ffce32`),i(7,.15,`#fffcd8`);for(let e=0;e<8;e++){let t=e*Math.PI/4,n=new _u(new af(.48,1.03,1.06),new au({color:`#fffadd`}));n.position.set(7.5*Math.sin(t),7.5*Math.cos(t),0),n.rotation.z=-t,r.add(n)}return r.position.set(t,n,-e),_6.add(r),g6(`route`).append(document.createElement(`b`)),r}),$=new u6,cb=!1,lb=null,ub=0,db=0,fb=!1,pb=new Set;function mb(){let e=$.status===`run`&&!cb;if(g6(`stats`).hidden=g6(`keys`).hidden=!e,g6(`launch`).hidden=e,g6(`title`).hidden=g6(`brief`).hidden=e,e&&(g6(`keys`).hidden=fb),e)return;let[t,n,r,i]=cb?[`MERIDIAN RUN`,`Paused`,`Resume with P or hold Space to grapple.`,`Resume →`]:$.status===`finish`?[`COURSE COMPLETE`,$.hit+` of 12 rings`,$.time.toFixed(2)+` seconds · Release to dip under high lines.`,`Fly again ↗`]:$.status===`fell`?[`FLIGHT ENDED`,`Street level`,Math.round($.d)+` m flown · Hold longer to climb back up.`,`Try again ↗`]:[`COURSE 01   /   955 M`,`Meridian Run`,`Hold Space or press and hold to grapple. Release to dive. Steer with A / D, arrows or a horizontal drag.`,`Hold to fly ↗`];g6(`tag`).innerText=t,g6(`title`).innerText=n,g6(`brief`).innerText=r,g6(`launch`).innerText=i}function hb(){g6(`score`).innerText=String($.hit).padStart(2,`0`)+` / 12`}var gb=0;function _b(){$=new u6,cb=!1,lb=null,db=0,pb.clear(),gb=0;for(let e of Array.from(g6(`route`).children))e.className=``;hb(),mb()}function e8(){($.status===`fell`||$.status===`finish`)&&_b(),cb=!1,$.status=`run`,mb()}function t8(){$.status===`run`&&(cb=!cb,lb=null,db=0,pb.clear(),mb())}(function(e,t){e.style.touchAction=`none`,e.style.userSelect=`none`,e.style.setProperty(`-webkit-touch-callout`,`none`),e.addEventListener(`contextmenu`,e=>e.preventDefault()),e.addEventListener(`pointerdown`,()=>{document.activeElement instanceof HTMLButtonElement&&document.activeElement.blur()}),document.addEventListener(`click`,e=>{let t=document.activeElement;e.detail&&t instanceof HTMLButtonElement&&t.contains(e.target)&&!t.closest(`dialog`)&&t.blur()}),window.addEventListener(`blur`,t),window.addEventListener(`pagehide`,t),document.addEventListener(`visibilitychange`,()=>{document.hidden&&t()})})(tb.domElement,()=>{pb.clear(),cb||t8()});var n8=g6(`launch`);n8.oncontextmenu=e=>e.preventDefault(),onkeydown=e=>{if(!t(e,n8)&&((e.code===`Space`||e.code.startsWith(`Arrow`))&&e.preventDefault(),!e.repeat)){if(e.code===`KeyR`&&_b(),e.code===`KeyP`||e.code===`Escape`)return t8();e.code===`KeyF`&&(g6(`profile`).hidden=!g6(`profile`).hidden),e.code===`Space`&&e8(),pb.add(e.code)}},onkeyup=e=>pb.delete(e.code),onpointerdown=e=>{e.button===0&&e.isPrimary&&!e.ctrlKey&&lb===null&&(e.target===tb.domElement||e.target===g6(`launch`))&&(tb.domElement.setPointerCapture(e.pointerId),e.preventDefault(),fb=e.pointerType===`touch`,e8(),lb=e.pointerId,ub=e.clientX)},onpointermove=e=>{lb===e.pointerId&&(db=dr.clamp((e.clientX-ub)/(fb?50:100),-1,1))},onpointerup=onpointercancel=tb.domElement.onlostpointercapture=e=>{lb===e.pointerId&&(lb=null,db=0)},g6(`launch`).onclick=e=>{e.detail===0&&e8()},_b();var r8=new q,i8=new q(0,1,0),a8=new q,o8=new q,s8=0,c8=performance.now(),l8=0,u8=0,d8=[],f8=c8,p8=function(e,t){if(new URLSearchParams(location.search).get(`verify`)!==`1`)return null;let n=e.getContext(),r=n.getExtension(`WEBGL_debug_renderer_info`),i=[`elapsedMs`,`intervalMs`,`submitMs`,`syncMs`,`ticks`,`calls`,`triangles`,`geometries`,`textures`,`programs`],a=8192,o=new Float64Array(a*i.length),s=new Uint8Array(4),c=[],l=[],u=0,d=performance.now(),f=0,p=!1,m=e=>{c.length<32&&c.push(e)};e.domElement.addEventListener(`webglcontextlost`,()=>m(`WebGL context lost`)),PerformanceObserver.supportedEntryTypes.includes(`longtask`)&&new PerformanceObserver(e=>{for(let t of e.getEntries())t.startTime>=d&&l.length<128&&l.push([t.startTime-d,t.duration])}).observe({entryTypes:[`longtask`]});let h={reset(e=!1){d=performance.now(),f=0,u=0,p=e,l.length=0},snapshot(){return{state:t(),frames:u,issues:[...c],size:[n.drawingBufferWidth,n.drawingBufferHeight]}},report(){let e=[];for(let t=Math.max(0,u-a);t<u;t++){let n=t%a*i.length;e.push(Array.from(o.subarray(n,n+i.length),e=>Math.round(e*1e3)/1e3))}return{...h.snapshot(),total:u,frames:e,fields:i,sync:p,issues:[...c],longTasks:[...l],gpu:n.getParameter(r?.UNMASKED_RENDERER_WEBGL??n.RENDERER),droppedSamples:Math.max(0,u-a)}}};return Object.defineProperty(window,"__updraft",{value:h}),(t,r)=>{let c=performance.now();p&&n.readPixels(0,0,1,1,n.RGBA,n.UNSIGNED_BYTE,s);let l=performance.now(),h=e.info,g=u%a*i.length;if(o[g++]=l-d,o[g++]=f?l-f:0,o[g++]=c-t,o[g++]=l-c,o[g++]=r,o[g++]=h.render.calls,o[g++]=h.render.triangles,o[g++]=h.memory.geometries,o[g++]=h.memory.textures,o[g]=h.programs?.length??0,u++,f=l,h.render.calls&&h.render.triangles||m(`Empty render`),u%120==0){let e=n.getError();e!==n.NO_ERROR&&m(`WebGL error `+e)}}}(tb,()=>({...$,paused:cb,gripping:lb!==null||pb.has(`Space`),keys:[...pb],camera:eb.position.toArray()}));function m8(e){let t=p8?performance.now():0,n=0,r=Math.min((e-c8)/1e3,.1);if(d8.push(e-c8),c8=e,!cb){u8+=r,l8+=r;let e={grip:lb!==null||pb.has(`Space`),steer:db||Number(pb.has(`KeyD`)||pb.has(`ArrowRight`))-Number(pb.has(`KeyA`)||pb.has(`ArrowLeft`))};for(;l8>=s6;){let t=$.passed,r=$.hit,i=$.status;if($.tick(e),n++,l8-=s6,$.passed>t){let e=r!==$.hit;g6(`route`).children[t].className=e?`hit`:`miss`,g6(`flash`).innerText=e?`+1   RING`:`MISSED`,gb=u8+.6,hb()}$.status!==i&&mb()}}let i=$.status===`ready`,a=i?Math.sin(u8*2)*.29:0;ab.rig.position.set($.x,$.y+a,-$.d);let o=$.next;ab.animate(u8,$.tether||i?Math.sign(o.x):0,$.vx,$.vy),ob.visible=$.tether||i,ob.visible&&(a8.set(o.x*.89,o.y,-o.d),ab.gripPoint(Math.sign(o.x),r8),o8.subVectors(a8,r8),ob.position.copy(r8).addScaledVector(o8,.5),ob.scale.y=o8.length(),ob.quaternion.setFromUnitVectors(i8,o8.normalize())),eb.position.set($.x*.95,$.y+3.75+a*.3,-$.d+8.5),eb.rotation.set(-.159+$.vy*.0025,0,-$.vx*.003,`YXZ`),ib(eb,$.index,u8),sb.forEach((e,t)=>{e.visible=t>=$.passed&&t<$.passed+3,e.rotation.z=u8*.3}),g6(`flash`).hidden=u8>=gb,$.status===`run`&&!cb&&e>=s8&&(s8=e+50,g6(`velocity`).innerText=String(Math.round($.speed*3.6)),g6(`alt`).innerText=Math.round($.y)+` M ALT`,g6(`tag`).innerText=($.tether?`TETHERED`:`DIVING`)+`   /   `+Math.floor($.d)+` M`),tb.render(_6,eb),p8?.(t,n),e-f8>=1e3&&(d8.sort((e,t)=>e-t),g6(`profile`).innerText=Math.round(1e3*d8.length/(e-f8))+` FPS  ·  P95 `+d8[Math.floor(.95*d8.length)].toFixed(1)+` ms
-`+tb.info.render.calls+` DRAW CALLS  ·  `+Math.round(tb.info.render.triangles/1e3)+`K TRIANGLES`,d8=[],f8=e),requestAnimationFrame(m8)}requestAnimationFrame(m8);</script></body>
+`+tb.info.render.calls+` DRAW CALLS  ·  `+Math.round(tb.info.render.triangles/1e3)+`K TRIANGLES`,d8=[],f8=e),requestAnimationFrame(m8)}requestAnimationFrame(m8);</script><script>// pack.mjs injects this classic script after the UI. There is no dependency on a network.
+;((current) => {
+  const style = document.createElement('style')
+  style.textContent = `
+#releaseLabel {position:fixed;bottom:5px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:4;
+  font:500 11px/1.35 system-ui;white-space:nowrap;color:#fff;background:#102a40dc;border-radius:10px;padding:2px 9px}
+footer #releaseLabel {position:static;transform:none;background:none;color:#294860;padding:0}
+#newRelease {position:fixed;z-index:99;top:108px;left:50%;transform:translateX(-50%);width:max-content;max-width:96vw;
+ display:flex;align-items:center;gap:9px;box-shadow:0 6px 20px #091d323b;background:#123148;color:white;
+ border:1px solid #ffffff40;border-radius:16px;padding:8px 10px 8px 16px;font:600 13px/1.3 system-ui}
+#newRelease button{font:inherit;border:none;background:#74e6cc;color:#102a40;padding:8px 12px;cursor:pointer;border-radius:10px}
+#newRelease #deferRelease{color:white;background:transparent;padding:6px;font-size:18px}
+#newRelease button:hover{filter:brightness(.9)}
+@media(max-width:1020px){footer:has(#releaseLabel) #tips{display:none}}
+@media(max-width:720px){footer:has(#releaseLabel){flex-direction:column;gap:2px;padding:4px 1%}
+ footer #releaseLabel{font-size:10px}#newRelease{top:35%;font-size:12px}}
+`
+  document.head.append(style)
+  const label = document.createElement('span')
+  label.id = 'releaseLabel'
+  label.dataset.version = current.version
+  const stamp = new Date(current.updated).toLocaleString(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  })
+  label.textContent = 'v' + current.version + ' · Updated ' + stamp
+  const credit = document.querySelector('footer .credit')
+  if (credit) credit.before(label)
+  else document.body.append(label)
+  if (!['http:', 'https:'].includes(location.protocol)) return
+  const key = 'updraft-update:' + new URL('./', location.href).pathname
+  let checking = false
+  let dismissed = 0,
+    offered = current.build
+  try {
+    dismissed = Number(localStorage.getItem(key)) || 0
+  } catch {}
+  async function check() {
+    if (checking || document.hidden || !navigator.onLine) return
+    checking = true
+    try {
+      const url = new URL('version.json', location.href)
+      url.searchParams.set('check', String(Date.now()))
+      const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+      if (!response.ok) return
+      const next = await response.json()
+      if (
+        !Number.isSafeInteger(next.build) ||
+        next.build <= Math.max(offered, dismissed) ||
+        !/^\d+\.\d+\.\d+$/.test(next.version)
+      )
+        return
+      offered = next.build
+      document.getElementById('newRelease')?.remove()
+      const banner = document.createElement('div')
+      banner.id = 'newRelease'
+      banner.setAttribute('role', 'status')
+      banner.innerHTML =
+        '<span></span><button id="reloadRelease">Reload</button><button id="deferRelease" aria-label="Dismiss this update">×</button>'
+      banner.querySelector('span').textContent = 'Update available · v' + next.version
+      banner.querySelector('#deferRelease').onclick = () => {
+        dismissed = next.build
+        try {
+          localStorage.setItem(key, String(dismissed))
+        } catch {}
+        banner.remove()
+      }
+      banner.querySelector('#reloadRelease').onclick = () => {
+        const target = new URL(location.href)
+        target.searchParams.set('v', next.version)
+        location.replace(target)
+      }
+      document.body.append(banner)
+    } catch {
+      // Network and storage failures should never interrupt a game.
+    } finally {
+      checking = false
+    }
+  }
+  window.addEventListener('focus', check)
+  document.addEventListener('visibilitychange', check)
+  setInterval(check, 90000)
+  check()
+})({"revision":"0decac194c39d3e09b8140fd0de25c2299364107","build":55,"updated":"2026-12-17T23:15:40.000Z","version":"0.1.55"})
+</script></body>
 </html>
 
 <!-- The MIT License

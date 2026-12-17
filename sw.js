@@ -1,7 +1,7 @@
 // Cache Storage is shared by every GitHub Pages project on this origin.
 const scope = self.registration.scope
 const prefix = 'updraft:' + scope + ':'
-const version = prefix + '33b89a03f21f846d5fe1637e7dba81f59d504978d08de3400580f15c357bf1d0'
+const version = prefix + 'ac5f9e8f6b641d4fd8ec97e7cb9a6bd16a86164c748fe488e476a0c320fb928d'
 const assets = ['./', 'updraft.webmanifest', 'icon-192.png', 'icon-512.png']
 
 self.addEventListener('install', (event) => {
