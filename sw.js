@@ -1,7 +1,7 @@
 // Cache Storage is shared by every GitHub Pages project on this origin.
 const scope = self.registration.scope
 const prefix = 'updraft:' + scope + ':'
-const version = prefix + 'c1a438690ff0c5a6a4cb02007636dc2d6af56aeb1dbc0d1ab729e192a33110ec'
+const version = prefix + 'cf5cc4792805c4731af9a4675a6d47d5b2bf54b0248f993a41f3e2b247c85689'
 const tiles = new Set(["world/london/14/8186/5447.pbf","world/london/14/8186/5448.pbf","world/london/14/8187/5447.pbf","world/london/14/8187/5448.pbf","world/hong-kong/14/13387/7150.pbf","world/hong-kong/14/13387/7151.pbf","world/hong-kong/14/13388/7150.pbf","world/hong-kong/14/13388/7151.pbf","world/shanghai/14/13720/6693.pbf","world/shanghai/14/13720/6694.pbf","world/shanghai/14/13721/6693.pbf","world/shanghai/14/13721/6694.pbf","world/beijing/14/13488/6207.pbf","world/beijing/14/13488/6208.pbf","world/beijing/14/13489/6207.pbf","world/beijing/14/13489/6208.pbf","world/sydney/14/15073/9831.pbf","world/sydney/14/15073/9832.pbf","world/sydney/14/15074/9831.pbf","world/sydney/14/15074/9832.pbf","world/barcelona/14/8290/6117.pbf","world/barcelona/14/8290/6118.pbf","world/barcelona/14/8291/6117.pbf","world/barcelona/14/8291/6118.pbf"].map((tile) => new URL(tile, scope).href))
 const assets = ['./', 'updraft.webmanifest', 'icon-192.png', 'icon-512.png']
 
