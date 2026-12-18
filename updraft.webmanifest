@@ -1,7 +1,7 @@
 {
   "name": "Updraft · City explorer",
   "short_name": "Updraft",
-  "description": "Explore Manhattan, Chicago and San Francisco with seven ways to travel.",
+  "description": "Grapple across city rooftops, train on the streets and hunt giants in Cinderwatch.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
